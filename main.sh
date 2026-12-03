@@ -7,6 +7,7 @@ echo "========================================="
 
 ./error_handler.sh
 python3 net_scanner.py
+python3 network_inventory_v6.py
 python3 api_fetcher.py
 python3 db_logger.py
 python3 sync_dashboard.py
