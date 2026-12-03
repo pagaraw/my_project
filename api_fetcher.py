@@ -6,33 +6,50 @@ print("=========================================")
 print("🌐 EXECUTING INTERACTIVE DATA SCRAPER")
 print("=========================================\n")
 
+ENDPOINTS = [
+    ("https://ipapi.co", "org"),
+    ("https://ipwho.is", "connection"),
+]
+
+headers = {'User-Agent': 'Mozilla/5.0'}
+data = None
+org = "Unknown"
+
 try:
-    # Query a secure public API endpoint for localized network metadata
-    url = "https://ipapi.co"
-    headers = {'User-Agent': 'Mozilla/5.0'}
-    req = urllib.request.Request(url, headers=headers)
-
     print("Querying secure external API endpoint protocols...")
-    with urllib.request.urlopen(req) as response:
-        data = json.loads(response.read().decode())
+    for url, org_key in ENDPOINTS:
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=8) as response:
+                parsed = json.loads(response.read().decode())
+                if parsed.get("ip"):
+                    data = parsed
+                    if org_key == "connection" and isinstance(parsed.get("connection"), dict):
+                        org = parsed["connection"].get("isp", "Unknown")
+                    else:
+                        org = parsed.get(org_key, "Unknown")
+                    break
+        except Exception:
+            continue
 
-        ip = data.get("ip", "Unknown")
-        city = data.get("city", "Unknown")
-        region = data.get("region", "Unknown")
-        org = data.get("org", "Unknown")
+    if not data:
+        raise RuntimeError("All geolocation endpoints failed or rate-limited.")
 
-        print(f"✔️ Extracted Public IP : {ip}")
-        print(f"✔️ Detected Location   : {city}, {region}")
-        print(f"✔️ Infrastructure ISP  : {org}")
+    ip = data.get("ip", "Unknown")
+    city = data.get("city", "Unknown")
+    region = data.get("region", "Unknown")
 
-        # Export the raw network analytics summary to a localized audit file
-        with open("network_metadata.txt", "w") as f:
-            f.write(f"=== PUBLIC INFRASTRUCTURE METADATA ===\n")
-            f.write(f"Timestamp Logged : {datetime.now()}\n")
-            f.write(f"Public IP Address: {ip}\n")
-            f.write(f"Node Location    : {city}, {region}\n")
-            f.write(f"Network Provider : {org}\n")
-        print("\nMetrics cleanly exported to: network_metadata.txt")
+    print(f"✔️ Extracted Public IP : {ip}")
+    print(f"✔️ Detected Location   : {city}, {region}")
+    print(f"✔️ Infrastructure ISP  : {org}")
+
+    with open("network_metadata.txt", "w") as f:
+        f.write("=== PUBLIC INFRASTRUCTURE METADATA ===\n")
+        f.write(f"Timestamp Logged : {datetime.now()}\n")
+        f.write(f"Public IP Address: {ip}\n")
+        f.write(f"Node Location    : {city}, {region}\n")
+        f.write(f"Network Provider : {org}\n")
+    print("\nMetrics cleanly exported to: network_metadata.txt")
 
 except Exception as e:
     print(f"❌ API Query Interrupted: {e}")

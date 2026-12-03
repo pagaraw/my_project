@@ -1,1 +1,4 @@
 *.tar.gz
+network_inventory_v6.json
+network_metadata.txt
+__pycache__/
