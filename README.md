@@ -1,30 +1,24 @@
-# 🛠️ IT Infrastructure Operations Center
+# Authorized Network Discovery & IT Telemetry Center (`my_project`)
 
-[![WSL Linux](https://shields.io)](https://ubuntu.com)
-[![Automation Engine](https://shields.io)](https://crontab.guru)
-[![Python Parsing](https://shields.io)](https://python.org)
-[![Database Tier](https://shields.io)](https://sqlite.org)
+A lightweight, Python-based local network discovery, device intelligence, and telemetry pipeline built for authorized SOHO/SMB network assessments.
 
-A professional, full-stack local IT infrastructure control panel hosted inside Ubuntu WSL. This project features multi-threaded port security scanners, automated public network API metadata scrapers, local relational SQL logging engines, and dynamic web dashboards.
+## Features (MVP 1 — `network_inventory_v7.py`)
+- **Concurrent LAN Discovery:** Scans target IPv4 CIDR subnets using ICMP echo, Linux neighbor tables, and Windows ARP fallback integration.
+- **Multi-Signal Device Intelligence:** Combines IEEE MA-L OUI manufacturer lookups (`40,554+` records), locally administered (randomized) MAC bit detection, reverse DNS (`getent hosts`), and a fast Top-5 TCP service probe (`22/SSH`, `53/DNS`, `80/HTTP`, `443/HTTPS`, `445/SMB`).
+- **Defensive Error Handling:** Gracefully handles missing OUI files, DNS timeouts, malformed MAC addresses, and unreachable hosts while guaranteeing valid JSON output.
+- **CLI Operability:** Configurable via command-line flags with no source code edits required.
 
-## 🚀 Active Ecosystem Capabilities
-* **Subnet Security Auditing:** Multithreaded parallel port tracking scanning local system nodes simultaneously.
-* **Relational Logging Tier:** Captures real-time system metrics rows and commits them securely into local transaction tables.
-* **Dynamic Web Updates:** Scripted regex data tools scrape flat log files to rebuild responsive dark-themed visual panels.
-* **Cross-OS Mirror Sync:** Automatically backs up project text data modules into compressed archives and mirrors storage to Windows paths.
-* **Autopilot Schedules:** Chained background Linux system `cron` pipelines trigger audits daily at midnight.
+## Usage
+```bash
+# Scan auto-detected local subnet with Top-5 TCP service probe
+python3 network_inventory_v7.py
 
-## 🔧 Project Blueprint Architecture
+# Scan a specific authorized subnet and save to a custom file
+python3 network_inventory_v7.py --target 10.0.0.0/24 --output examples/custom_scan.json
 
-| Core Workspace Asset | Technical Stack Matrix | Operational Scope Responsibility |
-| :--- | :--- | :--- |
-| 📜 `main.sh` | Linux Bash Utilities | Master system pipeline control orchestrator |
-| 🔒 `net_scanner.py` | Python Sockets / Threading | Multi-threaded subnet service boundary checking utility |
-| 🌐 `api_fetcher.py` | Python urllib / json | Scrapes secure external API streams for public ISP profiles |
-| 💾 `db_logger.py` | Python sqlite3 Engine | Commits operational parameters directly into database rows |
-| 📈 `db_report.py` | Relational SQL Query Layer | Parses historical transaction rows onto terminal displays |
-| 🔄 `sync_dashboard.py` | Python re Regex Tooling | Injects real-time database log data into visual HTML layout frames |
-| 🛡️ `error_handler.sh` | Linux Bash Scripting | Failover diagnostic block scanning for file exceptions |
-| 🪵 `restore.sh` | Disaster Recovery Failover | Self-healing restore block extracting files from tarball bundles |
-| 💻 `dashboard.html` | HTML5 / CSS3 Responsive Layout | Live web monitoring dashboard interface user panel |
-| 📊 `workspace_telemetry.db`| SQLite 3 Binary File | Persistent local engine storing structural log histories |
+# Run faster discovery without TCP port probing
+python3 network_inventory_v7.py --no-ports
+```
+
+## Scope & Methodology Limitation
+> **Important:** This tool discovers and classifies devices for which it gathers **observable network evidence** (ICMP echo responses, ARP/neighbor cache entries, reverse DNS records, or responding TCP ports). It does **not** guarantee discovery of silent, firewalled, powered-off, or VLAN-isolated hosts on the physical network. Use only on networks you own or have explicit authorization to assess.
