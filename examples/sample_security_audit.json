@@ -1,0 +1,46 @@
+{
+    "audit_version": "1.0-mvp3",
+    "timestamp_utc": "2026-12-05T04:49:35.868662+00:00",
+    "source_target": "10.0.0.0/24",
+    "observable_devices_audited": 5,
+    "total_findings": 3,
+    "severity_summary": {
+        "High": 0,
+        "Medium": 1,
+        "Low-Medium": 0,
+        "Low": 1,
+        "Info": 1
+    },
+    "findings": [
+        {
+            "ip_address": "10.0.0.1",
+            "device_type": "Network Gateway / Router / Modem",
+            "vendor": "Commscope",
+            "port": 53,
+            "service": "DNS",
+            "severity": "Info",
+            "finding": "DNS Resolver Service Active",
+            "remediation": "Expected on gateway/router; verify external WAN DNS recursion is disabled."
+        },
+        {
+            "ip_address": "10.0.0.1",
+            "device_type": "Network Gateway / Router / Modem",
+            "vendor": "Commscope",
+            "port": 80,
+            "service": "HTTP",
+            "severity": "Medium",
+            "finding": "Unencrypted HTTP Service Open",
+            "remediation": "Redirect HTTP (80) to HTTPS (443) or restrict admin interfaces to local management VLAN."
+        },
+        {
+            "ip_address": "10.0.0.1",
+            "device_type": "Network Gateway / Router / Modem",
+            "vendor": "Commscope",
+            "port": 443,
+            "service": "HTTPS",
+            "severity": "Low",
+            "finding": "HTTPS Web Interface Active",
+            "remediation": "Verify valid TLS certificates and strong cipher suites; disable default vendor credentials."
+        }
+    ]
+}
